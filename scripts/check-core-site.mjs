@@ -16,6 +16,8 @@ const core=[
 'services/kdp-upload-rescue/index.html','services/audiobook-production/index.html',
 'author-services/index.html','ghostwriter/index.html'
 ];
+const seoRoutes=["ghostwriter/life-story/","ghostwriter/unfinished-book/","ghostwriter/notes-to-book/","ghostwriter/love-story/","services/audiobook-production/own-voice/","services/audiobook-production/affordable-ai/"];
+core.push(...seoRoutes.map(route=>route+'index.html'));
 const bad=[];
 function fail(message){bad.push(message);console.error('FAIL:',message)}
 function fileExists(p){return fs.existsSync(path.resolve(root,p))&&fs.statSync(path.resolve(root,p)).isFile()}
@@ -63,6 +65,21 @@ else{
   const target=localTarget('index.html',match[1]);if(target&&!fs.existsSync(target))fail('Sitemap target missing: '+match[1])
  }
 }
+const seoSitemap=fs.existsSync(sitemap)?fs.readFileSync(sitemap,'utf8'):'';
+for(const route of seoRoutes){
+ const file=route+'index.html',url='https://copyreal.com/'+route;
+ if(!seoSitemap.includes('<loc>'+url+'</loc>'))fail('SEO route missing from sitemap: '+route);
+ if(!fileExists(file))continue;
+ const html=fs.readFileSync(path.join(root,file),'utf8');
+ if(!html.includes('rel="canonical" href="'+url+'"'))fail('Incorrect canonical URL: '+route);
+ if(!html.includes('application/ld+json'))fail('Missing structured data: '+route);
+ if(!html.includes('#enquiry"')&&!html.includes('#production-enquiry"'))fail('Missing enquiry link: '+route);
+ const hub=route.startsWith('ghostwriter/')?'ghostwriter/index.html':'services/audiobook-production/index.html';
+ const child=route.slice(0,-1).split('/').at(-1)+'/';
+ if(!fs.readFileSync(path.join(root,hub),'utf8').includes('href="'+child+'"'))fail('SEO route not linked by parent service: '+route);
+}
+const sitemapUrls=[...seoSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+if(new Set(sitemapUrls).size!==sitemapUrls.length)fail('Duplicate sitemap URLs');
 const links=[
 ['$7.99 USD title pack','https://buy.stripe.com/bJe9AVfpa61advCdv8aIM02'],
 ['$9.99 USD audio review','https://buy.stripe.com/4gMaEZfpafBKajq1MqaIM03']
