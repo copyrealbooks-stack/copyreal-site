@@ -13,7 +13,8 @@ const core=[
 'toolbox/kdp/rejection-decoder/index.html',
 'toolbox/calculator/index.html','toolbox/adsense/index.html',
 'toolbox/review/index.html','privacy/index.html','services/terms/index.html',
-'services/kdp-upload-rescue/index.html','services/audiobook-production/index.html'
+'services/kdp-upload-rescue/index.html','services/audiobook-production/index.html',
+'author-services/index.html','ghostwriter/index.html'
 ];
 const bad=[];
 function fail(message){bad.push(message);console.error('FAIL:',message)}
@@ -66,14 +67,18 @@ const links=[
 ['$7.99 USD title pack','https://buy.stripe.com/bJe9AVfpa61advCdv8aIM02'],
 ['$9.99 USD audio review','https://buy.stripe.com/4gMaEZfpafBKajq1MqaIM03']
 ];
-const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-for(const [name,url] of links)if(!home.includes(url)&&!fs.readFileSync(path.join(root,'toolbox/review/index.html'),'utf8').includes(url))fail('Checkout link missing: '+name);
+const serviceHub=fs.readFileSync(path.join(root,'author-services/index.html'),'utf8');
+const audioReview=fs.readFileSync(path.join(root,'toolbox/review/index.html'),'utf8');
+for(const [name,url] of links)if(!(name.includes('title pack')?serviceHub:audioReview).includes(url))fail('Checkout link missing: '+name);
 
 const requiredFunnels=[
  ['services/kdp-upload-rescue/index.html','https://buy.stripe.com/4gM3cx2Co3T263a2QuaIM04','KDP diagnostic checkout'],
  ['toolbox/index.html','https://buy.stripe.com/28E8wR3GsexGfDK9eSaIM05','Coffee support checkout'],
  ['toolbox/index.html','https://buy.stripe.com/28EcN71yk0GQgHO2QuaIM0b','Optional tool bundle checkout'],
- ['index.html','services/kdp-upload-rescue/','Homepage KDP help'],
+ ['index.html','author-services/','Homepage to author services'],
+ ['index.html','ghostwriter/','Homepage to ghostwriting'],
+ ['author-services/index.html','../ghostwriter/','Author services to ghostwriting'],
+ ['author-services/index.html','services/kdp-upload-rescue/','Author services to KDP help'],
  ['toolbox/calculator/index.html','https://copyreal.com/toolbox/review/','Audiobook calculator to review'],
  ['toolbox/kdp/rejection-decoder/index.html','https://copyreal.com/services/kdp-upload-rescue/','Decoder to paid repair'],
  ['studio/index.html','https://copyreal.com/services/audiobook-production/','Studio to audio service'],
