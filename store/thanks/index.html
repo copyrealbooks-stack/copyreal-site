@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Copy Real digital download</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/styles.css">
+<style>
+.receipt-panel{max-width:690px;margin:68px auto;padding:26px 30px;border:1px solid #6c5a36;border-radius:8px;background:#151714;color:#eee2d1}
+.receipt-panel h1{font-size:2rem;margin:8px 0 18px}
+.receipt-panel p{line-height:1.65;color:#c8c1b4}
+.receipt-panel a.download{display:block;margin:10px 0;padding:14px;background:#c19a5e;color:#16140f;border-radius:4px;font-weight:700;text-decoration:none;text-align:center}
+.receipt-panel .fine{font-size:.83rem;color:#b7b1a7}
+</style></head><body><header class="site-header"><div class="container nav"><a class="brand" href="../../"><img alt="Copy Real" src="../../assets/copyreal-logo.png"><span class="brand-word">COPY REAL</span></a><nav class="nav-links"><a href="../../books/">Books</a><a href="../../audio/">Audio</a><a href="../../contact/">Contact</a></nav></div></header>
+<main><div class="container"><section class="receipt-panel"><div class="kicker gold">Copy Real · Private digital order</div><h1 id="status">Checking your purchase</h1><p id="message">We are verifying the Stripe payment before displaying any download links.</p><div id="links"></div><p class="fine">If you paid but your files do not appear, contact <a href="mailto:copyrealbooks@gmail.com">copyrealbooks@gmail.com</a> with your Stripe receipt. Never pay twice to recover an order.</p><p><a href="../../books/">Return to the book catalogue</a></p></section></div></main>
+<script>
+(async function(){
+  const title=document.getElementById("status"),p=document.getElementById("message"),links=document.getElementById("links");
+  const id=new URLSearchParams(location.search).get("session_id");
+  if(!id||!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)){title.textContent="No purchase reference";p.textContent="Open the download link from your successful Copy Real checkout.";return;}
+  try{
+    const res=await fetch("/api/direct-store?session_id="+encodeURIComponent(id),{credentials:"same-origin",cache:"no-store"});
+    const data=await res.json();
+    if(!res.ok||!data.paid)throw Error(data.message||"Payment has not been confirmed.");
+    title.textContent="Payment confirmed";
+    p.textContent=data.title+" — your edition is ready. Select the download link below to save your files.";
+    for(const f of data.downloads){
+      const a=document.createElement("a");a.className="download";a.href=f.url;a.textContent="Download "+f.name;
+      links.appendChild(a);
+    }
+    const n=document.createElement("p");n.className="fine";n.textContent=data.note;links.appendChild(n);
+  }catch(e){title.textContent="We couldn't verify the payment yet";p.textContent=e.message+" If Stripe has charged you, contact us for your download; don't pay again.";}
+})();
+</script></body></html>
