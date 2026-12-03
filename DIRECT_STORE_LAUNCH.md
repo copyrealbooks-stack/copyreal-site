@@ -66,3 +66,15 @@ These are SOURCE FILES ONLY. Their current edition/rights/QA status has to be co
 - Payment verification uses Stripe's server API and a session identifier as the download bearer. Do not send session IDs in analytics logs.
 - Download links expire after 30 days; customer support must be able to reissue access.
 - Source manuscripts, audio projects, KDP masters and approved publicity must not be modified to fulfil this store build.
+
+## 3 December follow-up — staging and verification
+
+- Local staging directory on authorised Copy Real computer: `B:\\Books\\Copy Real Digital Store\\R2_STAGING`.
+- Prepared EPUB staging copies: `epub/42.epub`, `epub/hooked.epub`, `epub/what-is-happening-now.epub` (original manuscripts and KDP EPUBs untouched).
+- The What Is Happening Now direct-sale EPUB copy was metadata-corrected to identify the full title, without altering its contents or the original KDP source.
+- Prepared Frankenstein download ZIPs: `audio/frankenstein-cfx.zip` (31 numbered MP3 tracks) and `audio/frankenstein-pn.zip` (31 numbered MP3 tracks). The original PN ZIP contained an extra unnumbered preface and marketing sample; both were removed ONLY from the staging copy.
+- `/api/direct-store?slug=frankenstein&kind=audio` returns 1.99 EPUB / 4.99 PN / 6.99 CFX, as planned; all buttons correctly remain disabled pending activation.
+- `/api/direct-download` returns HTTP 403 for an invalid paid-session ID.
+- Cloudflare dashboard currently requires user sign-in. No Cloudflare R2 bucket/binding or environment secret was set in this session. The checkout remains non-chargeable.
+- Connected Stripe account is registered in Thailand (TH), with payment charges enabled; Stripe Tax setup request returns unsupported country. VAT/GST strategy must be settled before enabling sales.
+- Spotify Frankenstein page updated with the two verified direct show links. This storefront work does not modify the Spotify or Authors Republic distribution settings.
