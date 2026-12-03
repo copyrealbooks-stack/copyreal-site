@@ -1,7 +1,19 @@
-import {editionsFor,findSku,ready,json,paidOrder} from "../_shared/direct-catalogue.js";
+import {BOOKS,AUDIO,editionsFor,findSku,ready,json,paidOrder} from "../_shared/direct-catalogue.js";
 
 export async function onRequestGet({request,env}){
   const url=new URL(request.url);
+  if(url.searchParams.get("catalogue")==="all"){
+    const books=Object.entries(BOOKS).map(([slug,b])=>({
+      slug,title:b.title,price:b.cents,kind:"epub",
+      url:"/books/"+slug+"/"
+    }));
+    const audio=Object.entries(AUDIO).map(([slug,a])=>({
+      slug,title:BOOKS[slug]?.title||BOOKS[a.book]?.title||
+        slug.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" "),
+      price:a.digital?399:a.pn?499:699,kind:"audio",url:"/audio/"+slug+"/"
+    }));
+    return json({books,audio,currency:"USD"});
+  }
   const sessionId=url.searchParams.get("session_id");
   if(sessionId){
     try{
