@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy Digital Books & Audiobooks Direct | Copy Real</title>
+<meta name="description" content="Buy Copy Real digital editions direct from the publisher. EPUB ebooks from US$0.99, plus Pure Narration, Cinematic and digital-voice audiobooks.">
+<link rel="canonical" href="https://copyreal.com/store/">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/styles.css">
+<style>
+.store-band{max-width:1100px;margin:auto;padding:28px 0}
+.store-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.store-tile{border:1px solid #4a4031;border-radius:6px;background:#141612;padding:18px;min-height:154px}
+.store-tile h3{font-size:1rem;margin:0 0 8px}
+.store-price{font-size:1.9rem;font-weight:700;color:#f0ca83;font-variant-numeric:tabular-nums}
+.store-tile p{color:#cac4b8;line-height:1.55}
+.store-panel{border-top:1px solid #443826;margin:30px 0 20px;padding-top:24px}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.store-listing{display:block;text-decoration:none;background:#131510;color:#e4ddcf;border:1px solid #37352d;border-radius:6px;padding:15px;min-height:112px}
+.store-listing:hover,.store-listing:focus{border-color:#d2ad69;color:#fff}
+.store-listing strong{display:block;font-size:.99rem;line-height:1.4}
+.store-listing small{color:#d8b66c;display:block;margin-top:10px}
+.store-clarity{border-left:3px solid #c9a360;background:#1a1916;padding:14px 17px;color:#c9c0b1;line-height:1.6}
+</style>
+</head><body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../"><img alt="Copy Real" src="../assets/copyreal-logo.png"><span class="brand-word">COPY REAL</span></a><button class="menu-btn" aria-label="Open navigation" aria-expanded="false">MENU</button><nav class="nav-links"><a href="../books/">Books</a><a href="../audio/">Audiobooks</a><a class="active" href="./">Digital Store</a><a href="../public-domain/">Classics</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav></div></header>
+<main>
+<section class="page-hero"><div class="container"><div class="kicker gold">Copy Real · Digital editions</div>
+<h1>BUY DIRECT</h1>
+<p>Exceptional books should be affordable. Buy digital editions directly from Copy Real at straightforward publisher prices, rather than being sent to a marketplace.</p>
+<div class="actions"><a class="btn primary" href="#ebooks">Browse EPUBs</a><a class="btn" href="#audiobooks">Browse audiobooks</a></div></div></section>
+<div class="container store-band">
+<div class="store-clarity"><strong>How it works:</strong> Choose your edition, pay securely through Stripe and download your own EPUB or audiobook file when that edition's direct delivery is active. There is no subscription or compulsory account. Titles still undergoing file or territorial checks remain visible without a payment button.</div>
+<section class="store-panel"><div class="kicker gold">Simple publisher pricing</div><h2>EPUB editions</h2>
+<div class="store-tiles">
+<div class="store-tile"><h3>Public-domain originals and educational titles</h3><div class="store-price">$0.99</div><p>Classics, practical nonfiction, actors' handbooks and monologue collections.</p></div>
+<div class="store-tile"><h3>Original Copy Real fiction</h3><div class="store-price">$0.99–$2.99</div><p>Price reflects the edition's age, length and type.</p></div>
+<div class="store-tile"><h3>Illustrated editions</h3><div class="store-price">+$1.00</div><p>Substantial illustration upgrades; e.g. an illustrated classic is $1.99. Essential charts and diagrams are not charged as illustrations.</p></div>
+</div></section>
+<section class="store-panel"><div class="kicker gold">Copy Real Audio</div><h2>Downloadable audiobooks</h2>
+<div class="store-tiles">
+<div class="store-tile"><h3>Digital-voice audiobook</h3><div class="store-price">$3.99</div><p>Lower production cost passed on to the listener.</p></div>
+<div class="store-tile"><h3>Pure Narration</h3><div class="store-price">$4.99</div><p>Human-read audio, without music or added sound effects.</p></div>
+<div class="store-tile"><h3>Cinematic Edition</h3><div class="store-price">$6.99</div><p>Produced audio with additional sound design.</p></div>
+<div class="store-tile"><h3>Premium extended editions</h3><div class="store-price">$8.99</div><p>Only for substantially longer or specialist productions.</p></div>
+</div><p class="fine">Where both EPUB and audio exist, a discounted combined offer is available on the title page once its files are verified.</p></section>
+<section class="store-panel" id="ebooks"><div class="kicker gold">From the publisher</div><h2>EPUB catalogue</h2>
+<p>Select a title to see its edition options and whether secure direct checkout is active.</p><div class="store-grid" id="book-list"><p>Loading titles…</p></div></section>
+<section class="store-panel" id="audiobooks"><div class="kicker gold">Your copy to keep</div><h2>Audiobook catalogue</h2>
+<p>Select an edition to see its direct-download price and available listening options.</p><div class="store-grid" id="audio-list"><p>Loading titles…</p></div></section>
+<div class="store-clarity"><strong>Schools edition:</strong> The free Schools Edition of <em>What Is Happening Now 2026</em> remains freely downloadable from its book page. Direct-purchase pricing applies to commercial editions only. Rights and retail availability vary by territory.</div>
+</div></main>
+<footer class="footer"><div class="container"><div class="footer-inner"><div><div class="footer-brand"><img alt="" src="../assets/copyreal-logo.png"><span class="brand-word">COPY REAL</span></div><div class="fine">Independent publishing · Copy Real · Copy Real Audio</div></div><div class="footer-links"><a href="../books/">Books</a><a href="../audio/">Audio</a><a href="../contact/">Contact</a></div></div></div></footer>
+<script src="../assets/site.js"></script>
+<script>
+(async()=>{
+ try{
+  const r=await fetch("/api/direct-store?catalogue=all",{cache:"no-store"});if(!r.ok)throw Error("Catalogue unavailable");
+  const d=await r.json();const render=(id,items)=>{
+   const node=document.getElementById(id);node.textContent="";
+   items.forEach(x=>{
+     const a=document.createElement("a");a.className="store-listing";a.href=x.url;
+     const h=document.createElement("strong");h.textContent=x.title;
+     const s=document.createElement("small");s.textContent=(x.kind==="epub"?"EPUB":"Audiobook")+" · From $"+(x.price/100).toFixed(2);
+     a.append(h,s);node.appendChild(a);
+   });
+  };
+  render("book-list",d.books);render("audio-list",d.audio);
+ }catch{
+  document.getElementById("book-list").textContent="Browse the Books catalogue for individual edition prices.";
+  document.getElementById("audio-list").textContent="Browse Copy Real Audio for individual edition prices.";
+ }
+})();
+</script></body></html>
