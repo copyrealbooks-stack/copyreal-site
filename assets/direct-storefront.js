@@ -9,6 +9,19 @@
   const audioMatch=path.match(/^\/audio\/([a-z0-9-]+)\/$/);
   const isBook=Boolean(bookMatch),isAudio=Boolean(audioMatch);
   const isCatalogue=(path==="/books/"||path==="/audio/");
+  const nav=document.querySelector(".nav-links");
+  if(nav&&!Array.from(nav.querySelectorAll("a")).some(a=>a.getAttribute("href")==="/store/")){
+    const a=document.createElement("a");a.href="/store/";a.textContent="Digital Store";
+    const about=Array.from(nav.querySelectorAll("a")).find(a=>/about/i.test(a.textContent));
+    nav.insertBefore(a,about||null);
+  }
+  if(path==="/"){
+    const actions=document.querySelector("main .hero .actions");
+    if(actions&&!actions.querySelector('a[href="/store/"]')){
+      const a=document.createElement("a");a.href="/store/";a.className="btn";
+      a.textContent="Buy digital editions";actions.appendChild(a);
+    }
+  }
 
   const css=document.createElement("style");
   css.textContent=[
