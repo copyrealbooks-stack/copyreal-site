@@ -186,3 +186,6 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
     }
   }
 })();
+
+/* Publisher-direct digital storefront — server-controlled availability. */
+(function(){const s=document.createElement('script');s.src='/assets/direct-storefront.js';s.defer=true;document.head.appendChild(s);})();
