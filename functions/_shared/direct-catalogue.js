@@ -138,8 +138,11 @@ function canSellTerritorially(offer,request,env){
   if(offer.rights==="owned")return true;
   // No guessed public-domain territories. A separate reviewed allowlist is required.
   const country=request.cf?.country || "";
-  const approved=String(env.STORE_CLEARED_COUNTRIES||"").split(",").map(s=>s.trim().toUpperCase());
-  return approved.includes(country)&&Boolean(country)&&String(env.STORE_RIGHTS_APPROVED||"") ==="yes";
+  let approvedBySku;
+  try{approvedBySku=JSON.parse(String(env.STORE_RIGHTS_BY_SKU_JSON||"{}"));}catch{return false;}
+  const allowed=approvedBySku?.[offer.sku];
+  return Boolean(country)&&Array.isArray(allowed)&&allowed.includes(country)&&
+    String(env.STORE_RIGHTS_APPROVED||"")==="yes";
 }
 function storeConfigured(env){
   return env.STORE_SALES_ENABLED==="yes" &&
@@ -162,13 +165,13 @@ async function stripeGet(env,path){
   return fetch("https://api.stripe.com/v1/"+path,{headers:{Authorization:"Bearer "+env.STRIPE_SECRET_KEY}});
 }
 async function paidOrder(sessionId,env){
-  if(!storeConfigured(env)||!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId||""))return null;
+  if(!env.STRIPE_SECRET_KEY?.startsWith("sk_live_")||!env.STORE_FILES?.get||!/^cs_live_[A-Za-z0-9]+$/.test(sessionId||""))return null;
   const response=await stripeGet(env,"checkout/sessions/"+encodeURIComponent(sessionId));
   if(!response.ok)return null;
   const session=await response.json();
   const offer=findSku(session.metadata?.sku);
   if(!offer||session.payment_status!=="paid"||session.status!=="complete"||
-      session.currency!=="usd"||session.amount_total!==offer.amount)return null;
+      session.currency!=="usd"||session.amount_subtotal!==offer.amount)return null;
   // Access is maintained for 30 days; manual reissue remains available via Copy Real.
   if(typeof session.created!=="number"||Date.now()/1000-session.created>30*86400)return null;
   return {session,offer};
