@@ -189,3 +189,13 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
 
 /* Publisher-direct digital storefront — server-controlled availability. */
 (function(){const s=document.createElement('script');s.src='/assets/direct-storefront.js';s.defer=true;document.head.appendChild(s);})();
+
+/* Keep shared navigation and footer branding consistent across the audiobook section. */
+(function applyCopyRealIdentity(){
+  const audio=/^\/audio(?:\/|$)/.test(window.location.pathname);
+  if(audio) document.body.classList.add('audio-page');
+  const name=audio?'Copy Real Audio':'Copy Real Publishing';
+  const logo=audio?'/assets/audio-brand/copy-real-audio-logo.png?v=20261211':'/assets/copyreal-logo.png?v=20261211';
+  document.querySelectorAll('.brand img,.footer-brand img').forEach(img=>{img.src=logo;img.alt=name;});
+  document.querySelectorAll('link[rel="icon"]').forEach(link=>{link.href='/assets/favicon.png?v=20261211';});
+})();

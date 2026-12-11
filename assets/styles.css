@@ -76,3 +76,13 @@
 .retail-choices{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}.retail-choices a{display:inline-block;border:1px solid rgba(212,175,55,.55);border-radius:4px;padding:9px 12px;color:#e9d18a;background:#161616;text-decoration:none;font-size:.82rem;font-weight:700}.retail-choices a:hover,.retail-choices a:focus-visible{background:#d4af37;color:#111}
 .retail-explainer{font-size:.87rem;color:#bdb7ad;margin-top:22px;max-width:850px}.brand-placeholder{background:#111}.brand-placeholder img{object-fit:contain!important;padding:14%}
 .retailer-panel .retail-choices{align-content:center}
+
+/* December 2026: full Publishing and Audio identities. Keep navigation height unchanged. */
+.brand img{width:104px;height:80px;object-fit:contain;flex-shrink:0}
+.brand .brand-word,.footer-brand .brand-word{display:none}
+.footer-brand img{width:126px;height:auto;object-fit:contain}
+.brand img,.footer-brand img{content:url("copyreal-logo.png?v=20261211")}
+.audio-page .brand img,.audio-page .footer-brand img{content:url("audio-brand/copy-real-audio-logo.png?v=20261211")}
+.audio-page .brand img{width:120px}
+.audio-page .footer-brand img{width:156px}
+@media(max-width:720px){.brand img{width:90px;height:68px}.audio-page .brand img{width:105px;height:68px}}
