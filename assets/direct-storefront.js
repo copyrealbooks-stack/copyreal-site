@@ -4,6 +4,7 @@
  * credentials, tax readiness, territory clearance, and a private R2 file.
  */
 (function(){
+  const request=async(url,options={})=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{return await fetch(url,{...options,signal:controller.signal});}finally{clearTimeout(timer);}};
   const path=window.location.pathname.replace(/\/+$/,"/");
   const bookMatch=path.match(/^\/books\/([a-z0-9-]+)\/$/);
   const audioMatch=path.match(/^\/audio\/([a-z0-9-]+)\/$/);
@@ -68,11 +69,11 @@
   const p=document.createElement("p");p.textContent="Low publisher-direct prices in US dollars. EPUB and audiobook files are yours to keep after purchase, without a subscription.";
   const grid=document.createElement("div");grid.className="direct-store-grid";
   const small=document.createElement("p");small.className="direct-store-note";
-  small.textContent="Secure checkout is available only for editions with approved rights and verified delivery files. Existing retailer options remain available below.";
+  small.textContent="Secure checkout is available only for editions with approved rights and verified delivery files. If direct sales are not available, use the retailer options on this page.";
   card.append(k,h,p,grid,small);
   target.appendChild(card);
 
-  fetch("/api/direct-store?slug="+encodeURIComponent(slug)+"&kind="+kind,{credentials:"same-origin",cache:"no-store"})
+  request("/api/direct-store?slug="+encodeURIComponent(slug)+"&kind="+kind,{credentials:"same-origin",cache:"no-store"})
     .then(r=>{if(!r.ok)throw Error("Store API unavailable");return r.json();})
     .then(data=>{
       if(!Array.isArray(data.offers)||!data.offers.length){card.remove();return;}
@@ -92,7 +93,7 @@
           btn.addEventListener("click",async()=>{
             btn.disabled=true;btn.textContent="Opening secure checkout…";
             try{
-              const res=await fetch("/api/direct-store",{method:"POST",headers:{"Content-Type":"application/json"},
+              const res=await request("/api/direct-store",{method:"POST",headers:{"Content-Type":"application/json"},
                 credentials:"same-origin",body:JSON.stringify({sku:offer.sku,source:kind})});
               const result=await res.json();
               const dest=new URL(result.url||"",window.location.origin);
@@ -102,15 +103,15 @@
               window.location.assign(dest.href);
             }catch(e){
               btn.disabled=false;btn.textContent="Try secure checkout again";
-              small.textContent=e.message||"Checkout could not be opened; no payment taken.";
+              small.textContent=e.name==="AbortError"?"Checkout timed out before opening. No payment has been taken here; you can try again or use a retailer.":(e.message||"Checkout could not be opened; no payment taken.");
             }
           });
         }else{
-          btn.textContent="Secure download being prepared";
+          btn.textContent="Direct download unavailable";
           btn.disabled=true;
         }
         item.append(label,cost,btn);grid.appendChild(item);
       });
     })
-    .catch(()=>{card.remove();});
+    .catch(()=>{grid.textContent="Direct checkout is temporarily unavailable. No payment has been taken. Please use the retailer links or contact Copy Real.";});
 })();
