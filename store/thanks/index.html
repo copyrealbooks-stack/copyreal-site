@@ -15,8 +15,9 @@
   const title=document.getElementById("status"),p=document.getElementById("message"),links=document.getElementById("links");
   const id=new URLSearchParams(location.search).get("session_id");
   if(!id||!/^cs_(live|test)_[A-Za-z0-9]+$/.test(id)){title.textContent="No purchase reference";p.textContent="Open the download link from your successful Copy Real checkout.";return;}
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
   try{
-    const res=await fetch("/api/direct-store?session_id="+encodeURIComponent(id),{credentials:"same-origin",cache:"no-store"});
+    const res=await fetch("/api/direct-store?session_id="+encodeURIComponent(id),{credentials:"same-origin",cache:"no-store",signal:controller.signal});
     const data=await res.json();
     if(!res.ok||!data.paid)throw Error(data.message||"Payment has not been confirmed.");
     title.textContent="Payment confirmed";
@@ -26,6 +27,6 @@
       links.appendChild(a);
     }
     const n=document.createElement("p");n.className="fine";n.textContent=data.note;links.appendChild(n);
-  }catch(e){title.textContent="We couldn't verify the payment yet";p.textContent=e.message+" If Stripe has charged you, contact us for your download; don't pay again.";}
+  }catch(e){title.textContent="We couldn't verify the payment yet";p.textContent=(e.name==="AbortError"?"The payment check timed out.":e.message)+" If Stripe has charged you, contact us for your download; don't pay again.";}finally{clearTimeout(timer);}
 })();
 </script></body></html>

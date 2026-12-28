@@ -199,3 +199,6 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
   document.querySelectorAll('.brand img,.footer-brand img').forEach(img=>{img.src=logo;img.alt=name;});
   document.querySelectorAll('link[rel="icon"]').forEach(link=>{link.href='/assets/favicon.png?v=20261211';});
 })();
+
+/* Load only on actual audiobook pages. */
+(function(){if(!/^\/audio(?:\/|$)/.test(location.pathname))return;const s=document.createElement('script');s.src='/assets/audio-samples.js';s.defer=true;document.head.append(s);})();

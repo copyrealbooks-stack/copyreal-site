@@ -7,7 +7,7 @@ export async function onRequestGet({request,env}){
       slug,title:b.title,price:b.cents,kind:"epub",
       url:"/books/"+slug+"/"
     }));
-    const audio=Object.entries(AUDIO).map(([slug,a])=>({
+    const audio=Object.entries(AUDIO).filter(([slug])=>slug!=="the-coming-race"&&slug!=="monaloy").map(([slug,a])=>({
       slug,title:BOOKS[slug]?.title||BOOKS[a.book]?.title||
         slug.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" "),
       price:a.digital?399:a.pn?499:699,kind:"audio",url:"/audio/"+slug+"/"
@@ -56,7 +56,9 @@ export async function onRequestPost({request,env}){
   data.set("billing_address_collection","required");
   data.set("customer_creation","always");
   data.set("success_url",current.origin+"/store/thanks/?session_id={CHECKOUT_SESSION_ID}");
-  data.set("cancel_url",current.origin+(body.source==="audio"?"/audio/":"/books/")+encodeURIComponent(offer.slug)+"/");
+  const audioSlug=offer.slug==="the-coming-race"?"coming-race":offer.slug==="monaloy"?"mondaloy":offer.slug;
+  const bookSlug=AUDIO[offer.slug]?.book|| (offer.slug==="the-coming-race"?"coming-race":offer.slug);
+  data.set("cancel_url",current.origin+(body.source==="audio"?"/audio/"+audioSlug:"/books/"+bookSlug)+"/");
   data.set("client_reference_id",offer.sku);
   data.set("metadata[sku]",offer.sku);
   data.set("payment_intent_data[metadata][sku]",offer.sku);
