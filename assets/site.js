@@ -201,4 +201,4 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
 })();
 
 /* Load only on actual audiobook pages. */
-(function(){if(!/^\/audio(?:\/|$)/.test(location.pathname))return;const s=document.createElement('script');s.src='/assets/audio-samples.js';s.defer=true;document.head.append(s);})();
+(function(){if(!/^\/audio(?:\/|$)/.test(location.pathname))return;const s=document.createElement('script');s.src='/assets/audio-samples.js?v=20261228-2300';s.defer=true;document.head.append(s);})();
