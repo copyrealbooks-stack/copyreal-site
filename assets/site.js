@@ -110,7 +110,7 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
 /* Keep Last Road visible in the shared navigation on every Copy Real page. */
 (function addLastRoadNav(){
   const nav=document.querySelector('.site-header .nav-links');
-  if(!nav||nav.querySelector('a[href="/last-road/"]')||nav.querySelector('a[href="./"]')) return;
+  if(!nav||[...nav.querySelectorAll('a[href]')].some(a=>new URL(a.href,location.href).pathname.replace(/\/+$/,'/')==='/last-road/')||nav.querySelector('a[href="./"]')) return;
   const link=document.createElement('a');
   link.href='/last-road/';
   link.textContent='Last Road';
