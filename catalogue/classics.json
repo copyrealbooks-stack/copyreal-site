@@ -1,0 +1,294 @@
+{
+  "genres": [
+    {
+      "slug": "science-fiction",
+      "title": "Science fiction",
+      "description": "Journeys through time, strange worlds and speculative futures."
+    },
+    {
+      "slug": "dystopian",
+      "title": "Dystopian fiction",
+      "description": "Power, surveillance and societies transformed."
+    },
+    {
+      "slug": "fantasy-children",
+      "title": "Fantasy & children’s classics",
+      "description": "Wonder, magical worlds and timeless adventures."
+    },
+    {
+      "slug": "horror-supernatural",
+      "title": "Gothic, horror & supernatural",
+      "description": "Ghosts, Gothic fiction, monsters and the uncanny."
+    },
+    {
+      "slug": "crime-mystery",
+      "title": "Crime & mystery",
+      "description": "Detectives, puzzles, suspense and classic crime."
+    },
+    {
+      "slug": "adventure",
+      "title": "Adventure",
+      "description": "Exploration, shipwrecks, survival and extraordinary journeys."
+    },
+    {
+      "slug": "literary-seasonal",
+      "title": "Literary & seasonal classics",
+      "description": "Enduring literary works and stories for special occasions."
+    },
+    {
+      "slug": "spiritual-development",
+      "title": "Spiritual & personal development",
+      "description": "Spiritual classics, philosophy, imagination and personal growth."
+    }
+  ],
+  "titles": [
+    {
+      "slug": "time-machine",
+      "title": "The Time Machine",
+      "author": "H. G. Wells",
+      "cover": "/assets/covers/catalogue/book-014.jpg",
+      "genres": [
+        "science-fiction",
+        "adventure"
+      ],
+      "book": "/books/time-machine/",
+      "audio": "/audio/time-machine/",
+      "note": "Classic edition · audiobook editions"
+    },
+    {
+      "slug": "war-of-the-worlds",
+      "title": "The War of the Worlds",
+      "author": "H. G. Wells",
+      "cover": "/assets/covers/catalogue/book-029.jpg",
+      "genres": [
+        "science-fiction",
+        "horror-supernatural",
+        "adventure"
+      ],
+      "book": "/books/war-of-the-worlds/",
+      "audio": "/audio/war-of-the-worlds/",
+      "note": "Print and audiobook editions"
+    },
+    {
+      "slug": "1984",
+      "title": "Nineteen Eighty-Four (1984)",
+      "author": "George Orwell",
+      "cover": "/assets/covers/catalogue/book-016.jpg",
+      "genres": [
+        "dystopian",
+        "science-fiction",
+        "literary-seasonal"
+      ],
+      "book": "/books/1984/",
+      "audio": "/audio/1984/",
+      "note": "Territory-specific edition"
+    },
+    {
+      "slug": "lion-witch-wardrobe",
+      "title": "The Lion, the Witch and the Wardrobe",
+      "author": "C. S. Lewis",
+      "cover": "/assets/covers/audio/copyreal-lion.jpg",
+      "genres": [
+        "fantasy-children",
+        "adventure"
+      ],
+      "audio": "/audio/lion-witch-wardrobe/",
+      "note": "Territory-specific audiobook editions"
+    },
+    {
+      "slug": "christmas-carol",
+      "title": "A Christmas Carol",
+      "author": "Charles Dickens",
+      "cover": "/assets/covers/catalogue/book-034.jpg",
+      "genres": [
+        "horror-supernatural",
+        "literary-seasonal"
+      ],
+      "book": "/books/christmas-carol/",
+      "audio": "/audio/christmas-carol/",
+      "note": "Print and audiobook · free audio preview",
+      "preview": "christmas-carol"
+    },
+    {
+      "slug": "coming-race",
+      "title": "The Coming Race",
+      "author": "Edward Bulwer-Lytton",
+      "cover": "/assets/covers/catalogue/book-033.jpg",
+      "genres": [
+        "science-fiction",
+        "adventure"
+      ],
+      "book": "/books/coming-race/",
+      "audio": "/audio/coming-race/",
+      "note": "Print and audiobook · free Chapter 1",
+      "preview": "coming-race"
+    },
+    {
+      "slug": "murder-at-vicarage",
+      "title": "The Murder at the Vicarage",
+      "author": "Agatha Christie",
+      "cover": "/assets/covers/catalogue/book-003.jpg",
+      "genres": [
+        "crime-mystery"
+      ],
+      "book": "/books/murder-at-vicarage/",
+      "audio": "/audio/murder-at-the-vicarage/",
+      "note": "Territory-sensitive edition"
+    },
+    {
+      "slug": "frankenstein",
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "cover": "/assets/covers/catalogue/book-021.jpg",
+      "genres": [
+        "horror-supernatural",
+        "science-fiction",
+        "literary-seasonal"
+      ],
+      "book": "/books/frankenstein/",
+      "audio": "/audio/frankenstein/",
+      "note": "Illustrated and audiobook editions"
+    },
+    {
+      "slug": "darkness-and-dawn",
+      "title": "Darkness & Dawn — Modern English Edition (Book 1)",
+      "author": "George Allan England",
+      "cover": "/assets/covers/catalogue/book-027.jpg",
+      "genres": [
+        "science-fiction",
+        "dystopian",
+        "adventure"
+      ],
+      "book": "/books/darkness-and-dawn/",
+      "note": "eBook · paperback · hardback",
+      "retail": {
+        "Kindle": "B0F26XNVBB",
+        "Paperback": "B0HTD9H8YW",
+        "Hardback": "B0HTFGVY61"
+      }
+    },
+    {
+      "slug": "invisible-man",
+      "title": "The Invisible Man (Illustrated)",
+      "author": "H. G. Wells",
+      "cover": "/assets/covers/invisible-man-final.jpg",
+      "genres": [
+        "science-fiction",
+        "horror-supernatural"
+      ],
+      "book": "/books/invisible-man/",
+      "note": "Kindle · Paperback · Hardback",
+      "retail": {
+        "Kindle": "B0HWQ9VFM6",
+        "Paperback": "B0HWY3S6C4",
+        "Hardback": "B0HWYNLLTC"
+      }
+    },
+    {
+      "slug": "futility",
+      "title": "Futility: The Wreck of the Titan",
+      "author": "Morgan Robertson",
+      "cover": "/assets/covers/futility-final.jpg",
+      "genres": [
+        "adventure",
+        "literary-seasonal"
+      ],
+      "book": "/books/futility/",
+      "note": "Kindle · Paperback · Hardback",
+      "retail": {
+        "Kindle": "B0HTKHHJKR",
+        "Paperback": "B0HV1LCBX3",
+        "Hardback": "B0HV1JYRLV"
+      }
+    },
+    {
+      "slug": "mysterious-island",
+      "title": "The Mysterious Island (Illustrated)",
+      "author": "Jules Verne",
+      "cover": "/assets/covers/mysterious-island-final.jpg",
+      "genres": [
+        "adventure",
+        "science-fiction"
+      ],
+      "book": "/books/mysterious-island/",
+      "note": "Paperback",
+      "retail": {
+        "Paperback": "B0HX5N8RV8"
+      }
+    },
+    {
+      "slug": "darkness-and-dawn-book-2",
+      "title": "Darkness & Dawn: Beyond the Great Oblivion",
+      "author": "George Allan England",
+      "cover": "/assets/covers/darkness-dawn-book2.jpg",
+      "genres": [
+        "science-fiction",
+        "dystopian",
+        "adventure"
+      ],
+      "book": "/books/darkness-and-dawn-book-2/",
+      "note": "Kindle",
+      "retail": {
+        "Kindle": "B0HWXJT2C4"
+      }
+    },
+    {
+      "slug": "treasure-island",
+      "title": "Treasure Island",
+      "author": "Robert Louis Stevenson",
+      "cover": "/assets/covers/treasure-island-final.jpg",
+      "genres": [
+        "adventure",
+        "literary-seasonal",
+        "fantasy-children"
+      ],
+      "book": "/books/treasure-island/",
+      "note": "Complete audiobook available · book editions forthcoming",
+      "audio": "/audio/treasure-island/"
+    },
+    {
+      "slug": "the-prophet",
+      "title": "The Prophet",
+      "author": "Kahlil Gibran",
+      "cover": "/assets/covers/audio/prophet.jpg",
+      "genres": [
+        "spiritual-development"
+      ],
+      "audio": "https://www.youtube.com/watch?v=BSYrbsE79CY",
+      "note": "Complete audiobook · narrated by Chas Burns"
+    },
+    {
+      "slug": "feeling-is-the-secret",
+      "title": "Feeling Is the Secret",
+      "author": "Neville Goddard",
+      "cover": "https://i.ytimg.com/vi/1lFTt7k2A1o/hqdefault.jpg",
+      "genres": [
+        "spiritual-development"
+      ],
+      "audio": "https://www.youtube.com/watch?v=1lFTt7k2A1o",
+      "note": "Existing Copy Real Audio recording · territory-specific rights"
+    },
+    {
+      "slug": "at-your-command",
+      "title": "At Your Command",
+      "author": "Neville Goddard",
+      "cover": "https://i.ytimg.com/vi/heY9_mGTPL4/hqdefault.jpg",
+      "genres": [
+        "spiritual-development"
+      ],
+      "audio": "https://www.youtube.com/watch?v=heY9_mGTPL4",
+      "note": "Existing Copy Real Audio recording · territory-specific rights"
+    },
+    {
+      "slug": "out-of-this-world",
+      "title": "Out of This World",
+      "author": "Neville Goddard",
+      "cover": "https://i.ytimg.com/vi/YjcrY1IpQ8M/hqdefault.jpg",
+      "genres": [
+        "spiritual-development"
+      ],
+      "audio": "https://www.youtube.com/watch?v=YjcrY1IpQ8M",
+      "note": "Existing Copy Real Audio recording · territory-specific rights"
+    }
+  ]
+}
