@@ -1,9 +1,11 @@
 /* Public rights-cleared samples only: full first chapter up to 20 minutes, first five minutes above 20. Never expose paid masters or private Drive URLs. */
 (function(){
-  if(!/^\/audio(?:\/|$)/.test(location.pathname))return;
+  if(!/^\/(audio|coming-soon|public-domain)(?:\/|$)/.test(location.pathname))return;
   const samples={
     'coming-race':{title:'The Coming Race',part:'Chapter 1',lengthLabel:'Complete Chapter 1',edition:'Pure Narration',src:'/assets/samples/coming-race-chapter-01.mp3'},
-    'christmas-carol':{title:'A Christmas Carol',part:'Stave 1',lengthLabel:'5-minute Stave 1 preview',edition:'Cinematic Edition',src:'/assets/samples/christmas-carol-stave-01-preview.mp3'}
+    'christmas-carol':{title:'A Christmas Carol',part:'Stave 1',lengthLabel:'5-minute Stave 1 preview',edition:'Cinematic Edition',src:'/assets/samples/christmas-carol-stave-01-preview.mp3'},
+    'trion-ascension-pn':{title:'Trion: Ascension — Pure Narration',part:'Chapter 1',lengthLabel:'5-minute Chapter 1 preview',edition:'Pure Narration · coming soon',src:'/assets/samples/trion-ascension-pn-preview.mp3'},
+    'trion-ascension-cfx':{title:'Trion: Ascension — Cinematic Edition',part:'Chapter 1',lengthLabel:'5-minute Chapter 1 preview',edition:'Cinematic Edition · coming soon',src:'/assets/samples/trion-ascension-cfx-preview.mp3'}
   };
   const panel=document.createElement('div');panel.className='sample-player';panel.hidden=true;
   panel.setAttribute('role','region');panel.setAttribute('aria-label','Audiobook chapter sample');
@@ -27,9 +29,10 @@
   }
   function button(slug){const b=document.createElement('button');b.className='sample-cover-play';b.type='button';b.dataset.sampleSlug=slug;b.textContent='▶';b.setAttribute('aria-label','Play '+samples[slug].title+' '+samples[slug].part);b.setAttribute('aria-pressed','false');b.title='Listen to '+samples[slug].lengthLabel;b.addEventListener('click',()=>play(slug));return b;}
   function wrapCover(cover,slug,link){const wrap=document.createElement('div');wrap.className='sample-cover-wrap';cover.parentNode.insertBefore(wrap,cover);if(link){const coverLink=document.createElement('a');coverLink.href=link.href;coverLink.setAttribute('aria-label','View '+samples[slug].title+' audiobook');wrap.append(coverLink);coverLink.append(cover);}else wrap.append(cover);wrap.append(button(slug));return wrap;}
-  document.querySelectorAll('.audio-product-card').forEach(card=>{const link=card.querySelector('.audio-card-main');const cover=link?.querySelector('.cover-frame');if(!link||!cover)return;const slug=new URL(link.href).pathname.split('/').filter(Boolean).at(-1);const sample=samples[slug];if(!sample){const hint=document.createElement('p');hint.className='sample-hint sample-pending';hint.textContent='Chapter 1 sample not yet available';link.insertAdjacentElement('afterend',hint);return;}
+  document.querySelectorAll('.audio-product-card').forEach(card=>{const link=card.querySelector('.audio-card-main');const cover=link?.querySelector('.cover-frame');if(!link||!cover)return;const slug=new URL(link.href).pathname.split('/').filter(Boolean).at(-1);const sample=samples[slug];if(!sample){if(slug==='treasure-island')return;const hint=document.createElement('p');hint.className='sample-hint sample-pending';hint.textContent='Chapter 1 sample not yet available';link.insertAdjacentElement('afterend',hint);return;}
     // Cover link and the large play button are siblings, never nested interactive elements.
     const wrap=wrapCover(cover,slug,link);card.insertBefore(wrap,link);const hint=document.createElement('p');hint.className='sample-hint';hint.textContent='Free '+sample.lengthLabel.toLowerCase();link.insertAdjacentElement('afterend',hint);
   });
+  document.querySelectorAll('.classics-card[data-preview]').forEach(card=>{const slug=card.dataset.preview,link=card.querySelector('.classics-title-link'),cover=link?.querySelector('.cover-frame');if(!samples[slug]||!link||!cover)return;const wrap=wrapCover(cover,slug,link);card.insertBefore(wrap,link);const hint=document.createElement('p');hint.className='sample-hint';hint.textContent=samples[slug].lengthLabel+' · '+samples[slug].edition;link.insertAdjacentElement('afterend',hint);});
   const slug=location.pathname.split('/').filter(Boolean)[1];const cover=document.querySelector('.audio-detail .detail-cover');if(cover&&samples[slug]){const wrap=wrapCover(cover,slug);const hint=document.createElement('p');hint.className='sample-hint';hint.textContent=samples[slug].lengthLabel+' · free sample';wrap.insertAdjacentElement('afterend',hint);}
 })();
