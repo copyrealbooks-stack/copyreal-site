@@ -2,6 +2,7 @@
 (function(){
   if(!/^\/(audio|coming-soon|public-domain|books|series)(?:\/|$)/.test(location.pathname))return;
   const samples={
+    'isan-bedtime-stories':{title:'Isan Bedtime Stories for Children',part:'The Clay Jar That Sang in the Rain',lengthLabel:'5-minute story preview',edition:'Audiobook preview',src:'/assets/samples/isan-bedtime-stories-clay-jar-preview.mp3'},
     'treasure-island':{title:'Treasure Island — Pure Narration',part:'Opening preview',lengthLabel:'5-minute opening preview',edition:'Pure Narration · Copy Real Classics',video:'HUw3bOXC95g'},
     'echoes-of-eternity':{title:'Echoes of Eternity',part:'Opening preview',lengthLabel:'5-minute opening preview',edition:'Copy Real Audio',video:'ivJKV8JJPoU'},
     'frankenstein':{title:'Frankenstein — Cinematic Edition',part:'Original distribution sample',lengthLabel:'2-minute distribution sample',edition:'Cinematic Edition',src:'/assets/samples/frankenstein-cfx-distribution-preview.mp3'},
@@ -45,7 +46,7 @@
   });
   document.querySelectorAll('.classics-card[data-preview]').forEach(card=>{const slug=card.dataset.preview,link=card.querySelector('.classics-title-link'),cover=link?.querySelector('.cover-frame');if(!samples[slug]||!link||!cover)return;const wrap=wrapCover(cover,slug,link);card.insertBefore(wrap,link);const hint=document.createElement('p');hint.className='sample-hint';hint.textContent=samples[slug].lengthLabel+' · '+samples[slug].edition;link.insertAdjacentElement('afterend',hint);});
   const slug=location.pathname.split('/').filter(Boolean)[1];const cover=document.querySelector('.audio-detail .detail-cover');if(cover&&samples[slug]){const wrap=wrapCover(cover,slug);const hint=document.createElement('p');hint.className='sample-hint';hint.textContent=samples[slug].lengthLabel+' · free sample';wrap.insertAdjacentElement('afterend',hint);}
-  const bookSamples={'treasure-island':['treasure-island'],'echoes-of-eternity':['echoes-of-eternity'],'frankenstein':['frankenstein'],'trion':['trion-genesis-pn','trion-genesis-cfx'],'trion-ascension':['trion-ascension-pn','trion-ascension-cfx'],'coming-race':['coming-race'],'christmas-carol':['christmas-carol']};
+  const bookSamples={'isan-bedtime-stories':['isan-bedtime-stories'],'treasure-island':['treasure-island'],'echoes-of-eternity':['echoes-of-eternity'],'frankenstein':['frankenstein'],'trion':['trion-genesis-pn','trion-genesis-cfx'],'trion-ascension':['trion-ascension-pn','trion-ascension-cfx'],'coming-race':['coming-race'],'christmas-carol':['christmas-carol']};
   function hintFor(wrap,slugs){const hint=document.createElement('p');hint.className='sample-hint';hint.textContent=slugs.length>1?'Free audiobook previews · PN: Pure Narration · CFX: Cinematic Edition':samples[slugs[0]].lengthLabel+' · '+samples[slugs[0]].edition;wrap.insertAdjacentElement('afterend',hint);}
   document.querySelectorAll('.book-card[data-book-preview]').forEach(card=>{const keys=bookSamples[card.dataset.bookPreview],link=card.querySelector('.book-preview-main'),image=link?.querySelector('.cover-frame');if(!keys||!image)return;const wrap=wrapCover(image,keys,link);card.insertBefore(wrap,link);hintFor(wrap,keys);});
   if(location.pathname.startsWith('/books/')){const keys=bookSamples[slug],image=document.querySelector('.detail .detail-cover');if(keys&&image){const wrap=wrapCover(image,keys);hintFor(wrap,keys);}}
