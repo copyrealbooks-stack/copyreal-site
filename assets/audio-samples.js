@@ -2,6 +2,8 @@
 (function(){
   if(!/^\/(audio|coming-soon|public-domain)(?:\/|$)/.test(location.pathname))return;
   const samples={
+    'trion-genesis-cfx':{title:'Trion: A New Genesis — Cinematic Edition',part:'Chapter 1 · The City Was Dying',lengthLabel:'Complete Chapter 1',edition:'Cinematic Edition',src:'/assets/samples/trion-genesis-cfx-chapter-01.mp3'},
+    'trion-genesis-pn':{title:'Trion: A New Genesis — Pure Narration',part:'Chapter 1 · The City Was Dying',lengthLabel:'Complete Chapter 1',edition:'Pure Narration',src:'/assets/samples/trion-genesis-pn-chapter-01.mp3'},
     'coming-race':{title:'The Coming Race',part:'Chapter 1',lengthLabel:'Complete Chapter 1',edition:'Pure Narration',src:'/assets/samples/coming-race-chapter-01.mp3'},
     'christmas-carol':{title:'A Christmas Carol',part:'Stave 1',lengthLabel:'5-minute Stave 1 preview',edition:'Cinematic Edition',src:'/assets/samples/christmas-carol-stave-01-preview.mp3'},
     'trion-ascension-pn':{title:'Trion: Ascension — Pure Narration',part:'Chapter 1',lengthLabel:'5-minute Chapter 1 preview',edition:'Pure Narration · coming soon',src:'/assets/samples/trion-ascension-pn-preview.mp3'},
