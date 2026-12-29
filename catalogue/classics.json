@@ -211,9 +211,10 @@
         "science-fiction"
       ],
       "book": "/books/mysterious-island/",
-      "note": "Paperback",
+      "note": "Paperback · Hardback",
       "retail": {
-        "Paperback": "B0HX5N8RV8"
+        "Paperback": "B0HX5N8RV8",
+        "Hardback": "B0HXLB3JKT"
       }
     },
     {
