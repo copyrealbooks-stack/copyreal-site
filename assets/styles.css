@@ -97,3 +97,6 @@
 .coming-audio-grid{grid-template-columns:repeat(2,minmax(0,250px));gap:24px}.coming-audio-grid .audio-card{min-width:0}.classics-card .sample-cover-wrap .cover-frame{margin-bottom:0}@media(max-width:560px){.coming-audio-grid{grid-template-columns:1fr 1fr;gap:12px}}
 
 .sample-dual-cover .sample-edition-play{width:40%;font-size:clamp(12px,2vw,21px);top:50%;left:28%}.sample-dual-cover .sample-edition-play:last-child{left:72%}.series-covers .sample-cover-wrap{width:auto;flex:none}.series-covers .sample-cover-wrap>a{display:block}.book-preview-main{display:block;color:inherit}
+
+/* Existing public audiobooks use a five-minute official YouTube embed. */
+.sample-player iframe.sample-video{width:min(340px,100%);aspect-ratio:16/9;border:0;display:block;flex:none}.sample-player iframe.sample-video[hidden],.sample-player audio[hidden]{display:none!important}@media(max-width:720px){.sample-player iframe.sample-video{width:100%;order:2;max-height:32vh}}
