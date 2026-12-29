@@ -201,7 +201,7 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
 })();
 
 /* Load only on actual audiobook pages. */
-(function(){if(!/^\/(audio|coming-soon|public-domain|books|series)(?:\/|$)/.test(location.pathname))return;const s=document.createElement('script');s.src='/assets/audio-samples.js?v=20261229-story-preview';s.defer=true;document.head.append(s);})();
+(function(){if(!/^\/(audio|coming-soon|public-domain|books|series)(?:\/|$)/.test(location.pathname))return;const s=document.createElement('script');s.src='/assets/audio-samples.js?v=20261229-catalogue-previews';s.defer=true;document.head.append(s);})();
 
 /* Combine title/author search with current Books category, including dynamically added cards. */
 (function(){const q=document.querySelector('[data-book-query]'),count=document.querySelector('[data-book-count]');if(!q||!count)return;const cards=[...document.querySelectorAll('.catalogue-grid .book-card')],filters=[...document.querySelectorAll('[data-filter]')];const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');function apply(){const f=filters.find(x=>x.classList.contains('active'))?.dataset.filter||'all';let n=0;const words=norm(q.value).trim().split(/\s+/).filter(Boolean);for(const card of cards){const ok=(f==='all'||(card.dataset.category||'').split(/\s+/).includes(f))&&words.every(w=>norm(card.textContent+' '+card.dataset.category).includes(w));card.style.display=ok?'block':'none';if(ok)n++;}count.textContent=n;}q.addEventListener('input',apply);filters.forEach(b=>b.addEventListener('click',apply));apply();})();
