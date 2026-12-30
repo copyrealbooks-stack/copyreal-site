@@ -49,10 +49,35 @@
     if(!target||target.querySelector(".direct-store-banner"))return;
     const box=document.createElement("div");
     box.className="direct-store-banner";
-    box.innerHTML="<strong>Buy directly from Copy Real.</strong> EPUB editions from US$0.99. Audio editions at publisher-direct prices. No subscriptions; download the file when an edition is available.";
+    box.innerHTML="<strong>Buy directly from Copy Real.</strong> "+(path==="/books/"?"EPUB editions from US$0.99.":path==="/audio/"?"Audiobooks from US$3.99.":"EPUBs from US$0.99 and audiobooks from US$3.99.")+" Download when the edition is available.";
     target.appendChild(box);
   }
   if(isCatalogue||path==="/")noteBanner();
+
+  if(isCatalogue){
+    request("/api/direct-store?catalogue=all",{credentials:"same-origin",cache:"no-store"})
+      .then(r=>{if(!r.ok)throw Error("Store catalogue unavailable");return r.json();})
+      .then(data=>{
+        const books=path==="/books/";const rows=books?data.books:data.audio;
+        if(!Array.isArray(rows))return;
+        const bySlug=new Map(rows.map(x=>[x.slug,x]));
+        document.querySelectorAll(books?".catalogue-grid .book-card":".audio-product-card").forEach(card=>{
+          const a=card.matches("a[href]")?card:card.querySelector("a[href]");
+          if(!a)return;const slug=new URL(a.href,location.href).pathname.split("/").filter(Boolean).at(-1);
+          const row=bySlug.get(slug);if(!row||!Number.isInteger(row.price))return;
+          const note=document.createElement("span");note.className="direct-store-note";note.style.display="block";
+          note.textContent="Copy Real direct · from US$"+(row.price/100).toFixed(2)+" · check availability";
+          // Avoid nested links on the older book card anchors.
+          if(card.matches("a[href]"))card.append(note);
+          else {
+            const actions=card.querySelector(".retail-choices")||card;
+            const link=document.createElement("a");link.href=row.url;link.textContent="Direct pricing · US$"+(row.price/100).toFixed(2);
+            link.setAttribute("aria-label","Check Copy Real direct-price availability for "+row.title);
+            actions.append(link);
+          }
+        });
+      }).catch(()=>{});
+  }
 
   if(!isBook&&!isAudio)return;
   const slug=(bookMatch||audioMatch)[1];
@@ -66,7 +91,7 @@
   card.setAttribute("aria-label","Direct digital edition prices");
   const k=document.createElement("div");k.className="direct-store-kicker";k.textContent="Direct from the publisher";
   const h=document.createElement("h2");h.textContent="Own the digital edition";
-  const p=document.createElement("p");p.textContent="Low publisher-direct prices in US dollars. EPUB and audiobook files are yours to keep after purchase, without a subscription.";
+  const p=document.createElement("p");p.textContent="Publisher-direct prices in US dollars. "+(isBook?"EPUB files":"Audiobook files")+" are yours to keep after purchase, without a subscription.";
   const grid=document.createElement("div");grid.className="direct-store-grid";
   const small=document.createElement("p");small.className="direct-store-note";
   small.textContent="Secure checkout is available only for editions with approved rights and verified delivery files. If direct sales are not available, use the retailer options on this page.";
@@ -76,7 +101,9 @@
   request("/api/direct-store?slug="+encodeURIComponent(slug)+"&kind="+kind,{credentials:"same-origin",cache:"no-store"})
     .then(r=>{if(!r.ok)throw Error("Store API unavailable");return r.json();})
     .then(data=>{
-      if(!Array.isArray(data.offers)||!data.offers.length){card.remove();return;}
+      if(!Array.isArray(data.offers)){card.remove();return;}
+      data.offers=data.offers.filter(o=>o.kind===(isBook?"epub":"audio"));
+      if(!data.offers.length){card.remove();return;}
       // Prioritise EPUBs on book pages, audio on audiobook pages; bundles always follow.
       const order={epub:isBook?0:2,audio:isAudio?0:1,bundle:3};
       data.offers.sort((a,b)=>(order[a.kind]??4)-(order[b.kind]??4));
