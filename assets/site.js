@@ -126,7 +126,7 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
 /* The Boy They Wouldn't Name — replace the temporary Copy Real Audio
    placeholder with the finished rebranded cover on catalogue and detail pages. */
 (function refreshBoyAudiobookCover(){
-  const coverUrl='/assets/covers/audio/copyreal-boy-they-wouldnt-name.jpg?v=20261005';
+  const coverUrl='/assets/covers/audio/copyreal-boy-they-wouldnt-name.jpg?v=20261230-audio3000';
   document.querySelectorAll('a[href$="the-boy-they-wouldnt-name/"]').forEach(link=>{
     const card=link.closest('.audio-product-card');
     const img=link.querySelector('img');
