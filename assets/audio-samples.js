@@ -2,6 +2,7 @@
 (function(){
   if(!/^\/(audio|coming-soon|public-domain|books|series)(?:\/|$)/.test(location.pathname))return;
   const samples={
+    'atlas-universalis':{title:'Atlas Universalis',part:'Chapter 1 · Time Does Not Exist',lengthLabel:'Complete Chapter 1',edition:'Audiobook in production · Pure Narration',src:'/assets/samples/atlas-universalis-chapter-01-preview.mp3'},
     'what-is-happening-now':{title:'What Is Happening Now: How to Navigate It',part:'Opening narration',lengthLabel:'5-minute opening preview',edition:'Original 2026 audiobook',src:'/assets/samples/what-is-happening-now-2026-opening-preview.mp3'},
     'isan-bedtime-stories':{title:'Isan Bedtime Stories for Children',part:'The Clay Jar That Sang in the Rain',lengthLabel:'5-minute story preview',edition:'Audiobook preview',src:'/assets/samples/isan-bedtime-stories-clay-jar-preview.mp3'},
     'frankenstein':{title:'Frankenstein — Cinematic Edition',part:'Original distribution sample',lengthLabel:'2-minute distribution sample',edition:'Cinematic Edition',src:'/assets/samples/frankenstein-cfx-distribution-preview.mp3'},
