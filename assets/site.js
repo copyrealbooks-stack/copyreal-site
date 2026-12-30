@@ -66,7 +66,8 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
 
   const searchTitle=kdpSearchTitles[title]||title;
   const query=[searchTitle,author].filter(Boolean).join(' ');
-  const amazonUrl=verifiedAmazon[title]||('https://www.amazon.co.uk/s?k='+encodeURIComponent(query)+'&i=stripbooks');
+  const confirmed=Array.from(document.querySelectorAll('main .actions a[href]')).find(a=>/https:\/\/www\.amazon\.(?:com|co\.uk)\/dp\//.test(a.href)&&!/paperback|hardback/i.test(a.textContent))||Array.from(document.querySelectorAll('main .actions a[href]')).find(a=>/https:\/\/www\.amazon\.(?:com|co\.uk)\/dp\//.test(a.href));
+  const amazonUrl=confirmed?.href||verifiedAmazon[title]||('https://www.amazon.co.uk/s?k='+encodeURIComponent(query)+'&i=stripbooks');
 
   let actions=document.querySelector('main .actions');
   if(!actions){
@@ -76,14 +77,16 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
     detail.appendChild(actions);
   }
 
-  if(!actions.querySelector('[data-amazon-buy]')&&!['/books/treasure-island/','/books/trion-ascension/'].includes(path)){
+  const audioOnly=['/books/star-maker/','/books/picture-of-dorian-gray/'];
+  const comingSoon=/coming soon|in development|in production|release details pending|not yet available/i.test(document.querySelector('main .kicker')?.textContent||'');
+  if(!actions.querySelector('[data-amazon-buy]')&&!confirmed&&!comingSoon&&!audioOnly.includes(path)&&!['/books/treasure-island/','/books/trion-ascension/'].includes(path)){
     const buy=document.createElement('a');
     buy.className='btn primary';
     buy.href=amazonUrl;
     buy.target='_blank';
     buy.rel='noopener noreferrer';
     buy.dataset.amazonBuy='';
-    buy.textContent='Buy on Amazon';
+    buy.textContent=verifiedAmazon[title]?'Buy on Amazon':'Find on Amazon';
     buy.setAttribute('aria-label','Buy '+title+' on Amazon UK');
     actions.prepend(buy);
 
@@ -95,7 +98,7 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
   }
 
   const cover=document.querySelector('main .detail-cover');
-  if(cover && !cover.closest('[data-amazon-cover]')&&!['/books/treasure-island/','/books/trion-ascension/'].includes(path)){
+  if(cover && !comingSoon&&!audioOnly.includes(path)&&!cover.closest('[data-amazon-cover]')&&!['/books/treasure-island/','/books/trion-ascension/'].includes(path)){
     const coverLink=document.createElement('a');
     coverLink.href=actions.querySelector('[data-amazon-buy]')?.href||amazonUrl;
     coverLink.target='_blank';
@@ -187,8 +190,28 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
   }
 })();
 
+/* Verified Amazon edition links on the Books catalogue; no guessed product IDs. */
+(function(){
+  if(location.pathname!=="/books/"&&location.pathname!=="/books")return;
+  const urls={"trion":"https://www.amazon.com/dp/B0HQ1BP8QN","strategic-intuition":"https://www.amazon.com/dp/B0HSYFWYZH","sex-with-robots":"https://www.amazon.com/dp/B0HX48F45J","sex-with-aliens":"https://www.amazon.com/dp/B0HFFR82QY","mysterious-island":"https://www.amazon.com/dp/B0HX5N8RV8","kings-road":"https://www.amazon.co.uk/dp/B0HHZ8N3HJ","invisible-man":"https://www.amazon.com/dp/B0HWQ9VFM6","futility":"https://www.amazon.com/dp/B0HTKHHJKR","darkness-and-dawn":"https://www.amazon.com/dp/B0F26XNVBB","darkness-and-dawn-book-2":"https://www.amazon.com/dp/B0HWXJT2C4"};
+  document.querySelectorAll(".catalogue-grid .book-card").forEach(el=>{
+    let card=el;const a=el.matches("a[href]")?el:el.querySelector("a[href]");if(!a)return;
+    const slug=new URL(a.href,location.href).pathname.split("/").filter(Boolean).at(-1);
+    if(!Object.hasOwn(urls,slug))return;
+    if(el===a){
+      card=document.createElement("article");
+      for(const attr of Array.from(a.attributes)){
+        if(attr.name==="class"||attr.name==="style"||attr.name.startsWith("data-")){card.setAttribute(attr.name,attr.value);if(attr.name.startsWith("data-"))a.removeAttribute(attr.name);}
+      }
+      a.before(card);card.append(a);a.classList.remove("book-card");a.classList.add("book-preview-main");
+    }
+    const options=card.querySelector(".retail-choices")||document.createElement("div");options.className="retail-choices";
+    const buy=document.createElement("a");buy.href=urls[slug];buy.target="_blank";buy.rel="noopener noreferrer";buy.textContent="Amazon edition ↗";options.append(buy);if(!options.parentNode)card.append(options);
+  });
+})();
+
 /* Publisher-direct digital storefront — server-controlled availability. */
-(function(){const s=document.createElement('script');s.src='/assets/direct-storefront.js';s.defer=true;document.head.appendChild(s);})();
+(function(){const s=document.createElement('script');s.src='/assets/direct-storefront.js?v=20261230-format-split';s.defer=true;document.head.appendChild(s);})();
 
 /* Keep shared navigation and footer branding consistent across the audiobook section. */
 (function applyCopyRealIdentity(){
@@ -201,7 +224,7 @@ if(catalogueSearch){catalogueSearch.addEventListener('input',()=>{const q=catalo
 })();
 
 /* Load only on actual audiobook pages. */
-(function(){if(!/^\/(audio|coming-soon|public-domain|books|series)(?:\/|$)/.test(location.pathname))return;const s=document.createElement('script');s.src='/assets/audio-samples.js?v=20261230-atlas-preview';s.defer=true;document.head.append(s);})();
+(function(){if(!/^\/(audio)(?:\/|$)/.test(location.pathname))return;const s=document.createElement('script');s.src='/assets/audio-samples.js?v=20261230-audio-only';s.defer=true;document.head.append(s);})();
 
 /* Combine title/author search with current Books category, including dynamically added cards. */
 (function(){const q=document.querySelector('[data-book-query]'),count=document.querySelector('[data-book-count]');if(!q||!count)return;const filters=[...document.querySelectorAll('[data-filter]')];const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');function apply(){const cards=[...document.querySelectorAll('.catalogue-grid .book-card')];const f=filters.find(x=>x.classList.contains('active'))?.dataset.filter||'all';let n=0;const words=norm(q.value).trim().split(/\s+/).filter(Boolean);for(const card of cards){const ok=(f==='all'||(card.dataset.category||'').split(/\s+/).includes(f))&&words.every(w=>norm(card.textContent+' '+card.dataset.category).includes(w));card.style.display=ok?'block':'none';if(ok)n++;}count.textContent=n;}q.addEventListener('input',apply);filters.forEach(b=>b.addEventListener('click',apply));apply();})();
