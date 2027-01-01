@@ -2,6 +2,7 @@
 (function(){
   if(!/^\/(audio)(?:\/|$)/.test(location.pathname))return;
   const samples={
+    'treasure-island':{title:'Treasure Island',part:'Official retail sample',lengthLabel:'2 minute 52 second retail preview',edition:'Pure Narration',src:'/assets/samples/treasure-island-retail-preview.mp3'},
     'ai-almanac-2027':{title:'A.I. Almanac 2027',part:'Official retail sample',lengthLabel:'5-minute retail preview',edition:'Pure Narration · AI voice of Chas Burns',src:'/assets/samples/ai-almanac-2027-retail-preview.mp3'},
     'atlas-universalis':{title:'Atlas Universalis',part:'Chapter 1 · Time Does Not Exist',lengthLabel:'Complete Chapter 1',edition:'Pure Narration · distribution pending',src:'/assets/samples/atlas-universalis-chapter-01-preview.mp3'},
     'what-is-happening-now':{title:'What Is Happening Now: How to Navigate It',part:'Opening narration',lengthLabel:'5-minute opening preview',edition:'Original 2026 audiobook',src:'/assets/samples/what-is-happening-now-2026-opening-preview.mp3'},
